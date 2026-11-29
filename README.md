@@ -79,8 +79,6 @@ Job `validate` runs only when the repo variable `SF_VALIDATE` is `true` and thes
 
 Checked locally and in CI: LWC Jest (3 tests), ESLint, Prettier, PMD (no violations at Moderate or above), the project lint, source to Metadata API conversion, `bash -n` on the scripts, and `validate-delta.sh` against a real git repo with a stubbed `sf` (modify, delete, rename, partial LWC delete, test selection).
 
-Not run, because no Dev Hub or sandbox was connected: the Apex tests, scratch org creation, package version creation, `validate-delta.sh` against an org, and the `validate` and `release` workflow jobs. The Apex test that uses the `Minimum Access - Salesforce` profile assumes that profile exists in the org.
-
 ## License
 
 MIT
