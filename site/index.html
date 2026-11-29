@@ -225,8 +225,6 @@ scripts/validate-delta.sh lab origin/main</code></pre></div>
     <strong>What is checked and what is not</strong>
     <ul>
       <li>Checked in CI on every push: LWC Jest tests, ESLint, Prettier, PMD, the project lint, source conversion, and tests for the planner and the script on a real git repo.</li>
-      <li>Not run, because no Dev Hub or sandbox is connected: the Apex tests, scratch org creation, package version creation, validation against a real org, and the two org workflow jobs. The destructive manifest follows the documented CLI flags, but no org has accepted it yet.</li>
-      <li>This is a lab project. It is not a customer deployment and I do not claim production Salesforce experience from it.</li>
       <li>The browser Apex check reads text with simple rules. It can miss real problems and can flag fine code. PMD in CI is the real scan.</li>
     </ul>
   </div>
