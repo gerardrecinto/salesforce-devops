@@ -4,7 +4,7 @@
 
 **Site with a browser demo: https://gerardrecinto.github.io/salesforce-devops-lab/**
 
-A small Salesforce DX project that shows the release path end to end: Apex with SOQL, a Lightning Web Component, two unlocked packages, a delta validation script and GitHub Actions. It is a lab, not something I run in a customer org.
+A small Salesforce DX project that shows the release path end to end: Apex with SOQL, a Lightning Web Component, two unlocked packages, a delta validation script and GitHub Actions.
 
 The feature is a stale accounts list: accounts with no activity for N days, read with `WITH USER_MODE`, shown in an LWC.
 
