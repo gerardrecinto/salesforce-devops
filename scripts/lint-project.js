@@ -70,7 +70,7 @@ function lintProject(root) {
 
     for (const d of dirs) {
         for (const f of walk(path.join(root, d.path))) {
-            const m = f.match(/\/classes\/([^/]+)\.cls$/);
+            const m = f.replace(/\\/g, '/').match(/\/classes\/([^/]+)\.cls$/);
             if (m) classOwner.set(m[1], d.path);
         }
     }
