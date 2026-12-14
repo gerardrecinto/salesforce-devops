@@ -5,3 +5,9 @@ coverage
 **/*.html
 .sf
 package-lock.json
+
+# copied from the lane-gate repo, formatted there
+site/anime.umd.min.js
+site/lane-ui.js
+site/lanegate.js
+site/policy.json
