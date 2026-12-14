@@ -1,10 +1,12 @@
 # salesforce-devops-lab
 
-[![ci](https://github.com/gerardrecinto/salesforce-devops-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardrecinto/salesforce-devops-lab/actions/workflows/ci.yml) [![site](https://img.shields.io/badge/site-try%20it%20in%20the%20browser-0369a1)](https://gerardrecinto.github.io/salesforce-devops-lab/) ![license](https://img.shields.io/badge/license-MIT-blue)
+[![ci](https://github.com/gerardrecinto/salesforce-devops/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardrecinto/salesforce-devops/actions/workflows/ci.yml) [![site](https://img.shields.io/badge/site-try%20it%20in%20the%20browser-0369a1)](https://gerardrecinto.github.io/salesforce-devops/) ![license](https://img.shields.io/badge/license-MIT-blue)
 
-**Site with a browser demo: https://gerardrecinto.github.io/salesforce-devops-lab/**
+**Site with a browser demo: https://gerardrecinto.github.io/salesforce-devops/**
 
 A small Salesforce DX project that shows the release path end to end: Apex with SOQL, a Lightning Web Component, two unlocked packages, a delta validation script and GitHub Actions.
+
+Pairs with [lane-gate](https://gerardrecinto.github.io/lane-gate/), which decides how much review each change needs before it takes this path.
 
 The feature is a stale accounts list: accounts with no activity for N days, read with `WITH USER_MODE`, shown in an LWC.
 
