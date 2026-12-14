@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>salesforce-devops-lab: validate only what changed before a Salesforce deploy</title>
+<title>salesforce-devops: validate only what changed, route every change by risk</title>
 <meta name="description" content="A Salesforce DX reference project: Apex with SOQL, a Lightning Web Component, two unlocked packages, delta validation and CI. Try the delta planner and an Apex check in your browser.">
 <meta name="theme-color" content="#0369a1">
 <link rel="canonical" href="https://gerardrecinto.github.io/salesforce-devops/">
-<meta property="og:title" content="salesforce-devops-lab: validate only what changed before a Salesforce deploy">
+<meta property="og:title" content="salesforce-devops: validate only what changed, route every change by risk">
 <meta property="og:description" content="Apex, SOQL, LWC, unlocked packages, delta validation and CI in one small Salesforce DX project. Try it in the browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gerardrecinto.github.io/salesforce-devops/">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A git diff of two changed files goes in and a sf project deploy validate command comes out">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="salesforce-devops-lab: validate only what changed before a Salesforce deploy">
+<meta name="twitter:title" content="salesforce-devops: validate only what changed, route every change by risk">
 <meta name="twitter:description" content="Apex, SOQL, LWC, unlocked packages, delta validation and CI in one small Salesforce DX project.">
 <meta name="twitter:image" content="https://gerardrecinto.github.io/salesforce-devops/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230369a1'/%3E%3Cpath d='M8 20l5-8 4 5 3-4 4 7z' fill='%23e0f2fe'/%3E%3C/svg%3E">
@@ -122,7 +122,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 .pw{color:var(--mute);font-size:14px;margin:0 0 14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.flow{width:100%;max-width:960px;height:auto;margin:34px auto 0;display:block}@media(prefers-color-scheme:dark){.flow .fnode circle{fill:#0d1526}.flow .fnode text{fill:#e8eefc}}#lane-root{margin-top:8px}
 </style>
+<link rel="stylesheet" href="lane-ui.css">
 <style id="polish">/* polish:start */
 .pl-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .pl-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;will-change:transform}
@@ -152,23 +154,37 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
 <body>
 <a class="skip" href="#try">Skip to the demo</a>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><i><svg viewBox="0 0 24 24" fill="#e0f2fe"><path d="M3 18l6-10 5 6 3-4 4 8z"/></svg></i>salesforce-devops-lab</a>
+  <a class="logo" href="#top"><i><svg viewBox="0 0 24 24" fill="#e0f2fe"><path d="M3 18l6-10 5 6 3-4 4 8z"/></svg></i>salesforce-devops</a>
   <div class="links">
     <a href="#try" class="hide-s">Try it</a>
     <a href="#pipeline" class="hide-s">Pipeline</a>
     <a href="#strategies" class="hide-s">Strategies</a>
+    <a href="#lanes" class="hide-s">Lane gate</a>
     <a href="#install" class="hide-s">Run it</a>
     <a class="btn" href="https://github.com/gerardrecinto/salesforce-devops">GitHub</a>
   </div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <h1>Validate only what <em>changed</em> before it reaches the org.</h1>
+  <h1 id="h1">Validate only what <em>changed</em> before it reaches the org.</h1>
   <p class="lede">A small Salesforce DX project that shows the release path end to end: Apex with SOQL, a Lightning Web Component, two unlocked packages, a delta validation script and CI. Paste a git diff below and see the exact command it would run.</p>
   <div class="cta">
     <a class="btn primary" href="#try">Try the delta planner</a>
     <a class="btn" href="#install">Run it locally</a>
+    <a class="btn" href="#lanes">Route by risk: lane-gate</a>
   </div>
+  <svg id="flow" class="flow" viewBox="0 0 960 150" role="img" aria-label="A git diff becomes a delta, then a validate against a sandbox org, then a quick deploy, with deletes sent after the deploy">
+    <path id="fp" d="M70 75 C 190 75, 190 40, 300 40 L 430 40 C 520 40, 520 75, 600 75 L 700 75 C 760 75, 780 75, 890 75" fill="none" stroke="#0369a1" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+    <path id="fp2" d="M300 40 C 400 40, 420 115, 520 115 L 600 115 C 660 115, 700 100, 750 80" fill="none" stroke="#b45309" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+    <g id="fpk"></g>
+    <g id="fn" font-size="12" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">
+      <g class="fnode"><circle cx="70" cy="75" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="70" y="79" fill="#0c4a6e">diff</text></g>
+      <g class="fnode"><circle cx="300" cy="40" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="300" y="44" fill="#0c4a6e">delta</text></g>
+      <g class="fnode"><circle cx="600" cy="75" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="600" y="79" fill="#0c4a6e">validate</text></g>
+      <g class="fnode"><circle cx="890" cy="75" r="22" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="890" y="79" fill="#14532d">quick</text></g>
+      <g class="fnode"><circle cx="520" cy="115" r="17" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="520" y="119" fill="#78350f">rm</text></g>
+    </g>
+  </svg>
 </div></header>
 
 <section id="try"><div class="wrap">
@@ -224,6 +240,12 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
   </tbody></table></div>
 </div></section>
 
+<section id="lanes"><div class="wrap">
+  <h2>Lane gate: how much review does each change need?</h2>
+  <p class="sub">The delta planner above decides what to validate. lane-gate decides who has to approve it. A change goes to an agentic, ai-assisted or human-in-the-loop lane by what it touches, PR review and business sign-off are separate gates, and every step goes into a hash-chained ledger. Same code as the <a href="https://gerardrecinto.github.io/lane-gate/">standalone lane-gate site</a> and the <a href="https://github.com/gerardrecinto/lane-gate">lane-gate repo</a>.</p>
+  <div id="lane-root" class="reveal"></div>
+</div></section>
+
 <section id="install" class="install"><div class="wrap">
   <h2>Run it locally</h2>
   <p class="sub">Needs Git, Node 20 or newer and Java 17 or newer. The first block needs no Salesforce login.</p>
@@ -231,7 +253,7 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
     <div>
       <div class="qs"><button class="copy" type="button" hidden>Copy</button>
 <pre tabindex="0"><code>git clone https://github.com/gerardrecinto/salesforce-devops
-cd salesforce-devops-lab
+cd salesforce-devops
 npm install --global @salesforce/cli@2.158.7
 npm ci
 npm run format:check &amp;&amp; npm run lint &amp;&amp; npm run test:lwc
@@ -256,7 +278,7 @@ scripts/validate-delta.sh lab origin/main</code></pre></div>
 </div></section>
 
 <footer><div class="wrap">
-  <span>salesforce-devops-lab. MIT licensed. Built by <a href="https://github.com/gerardrecinto">Gerard Recinto</a>.</span>
+  <span>salesforce-devops. MIT licensed. Built by <a href="https://github.com/gerardrecinto">Gerard Recinto</a>.</span>
   <span><a href="https://github.com/gerardrecinto/salesforce-devops">Source</a> &middot; <a href="https://github.com/gerardrecinto/salesforce-devops/blob/main/CHANGELOG.md">Changelog</a> &middot; <a href="https://github.com/gerardrecinto/salesforce-devops/blob/main/SECURITY.md">Security</a></span>
 </div></footer>
 
@@ -387,6 +409,29 @@ scripts/validate-delta.sh lab origin/main</code></pre></div>
   } else document.querySelectorAll(".rv").forEach((el) => el.classList.add("in"));
 
   setMode("plan");
+})();
+</script>
+<script src="anime.umd.min.js"></script>
+<script src="lanegate.js"></script>
+<script src="lane-ui.js"></script>
+<script id="wow">
+(function(){
+  LaneUI.mount(document.getElementById('lane-root'),{base:''});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var a=anime,animate=a.animate,stagger=a.stagger,svg=a.svg;
+  var sp=a.splitText('#h1',{words:true});
+  animate(sp.words,{opacity:[0,1],translateY:[34,0],filter:['blur(8px)','blur(0px)'],duration:1000,delay:stagger(90),ease:'outExpo'});
+  animate('.lede',{opacity:[0,1],translateY:[14,0],duration:900,delay:600,ease:'outExpo'});
+  var paths=[].slice.call(document.querySelectorAll('#flow path'));
+  animate(svg.createDrawable(paths),{draw:['0 0','0 1'],duration:1500,delay:stagger(250,{start:500}),ease:'outExpo'});
+  animate('#flow .fnode',{scale:[0,1],opacity:[0,1],duration:700,delay:stagger(200,{start:700}),ease:'outBack'});
+  var ns='http://www.w3.org/2000/svg',g=document.getElementById('fpk');
+  [['fp','#0369a1',0,4200],['fp','#0369a1',1400,4200],['fp','#0369a1',2800,4200],['fp2','#b45309',900,3600]].forEach(function(c){
+    var dot=document.createElementNS(ns,'circle');dot.setAttribute('r',5);dot.setAttribute('fill',c[1]);dot.setAttribute('cx',0);dot.setAttribute('cy',0);g.appendChild(dot);
+    animate(dot,Object.assign({},svg.createMotionPath(document.getElementById(c[0])),{duration:c[3],delay:2000+c[2],ease:'inOutSine',loop:true,loopDelay:600}));
+  });
+  var steps=document.querySelectorAll('.step .n');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);animate(e.target,{scale:[0.4,1.15,1],rotate:[-20,0],duration:800,ease:'outElastic(1,.7)'})}})},{threshold:.6});steps.forEach(function(n){io.observe(n)})}
 })();
 </script>
 <script id="polish">/* polish:start */

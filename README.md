@@ -1,4 +1,4 @@
-# salesforce-devops-lab
+# salesforce-devops
 
 [![ci](https://github.com/gerardrecinto/salesforce-devops/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardrecinto/salesforce-devops/actions/workflows/ci.yml) [![site](https://img.shields.io/badge/site-try%20it%20in%20the%20browser-0369a1)](https://gerardrecinto.github.io/salesforce-devops/) ![license](https://img.shields.io/badge/license-MIT-blue)
 

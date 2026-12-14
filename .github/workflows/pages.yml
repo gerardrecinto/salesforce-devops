@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: |
           mkdir -p _site
-          cp site/index.html site/lab.js site/og.png _site/
+          cp site/index.html site/lab.js site/og.png site/anime.umd.min.js site/anime.LICENSE.md site/lanegate.js site/lane-ui.js site/lane-ui.css site/policy.json site/sample.ledger.jsonl _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
