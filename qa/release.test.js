@@ -187,3 +187,17 @@ test('site copies of the config and the lane-gate core match the source', () => 
         );
     }
 });
+
+test('GitHub workflow files are not mistaken for Salesforce workflow rules', () => {
+    const plan = Release.planRelease(
+        [{ status: 'M', path: '.github/workflows/ci.yml' }],
+        { policy }
+    );
+    assert.deepStrictEqual(
+        plan.waves.map((w) => w.id),
+        ['other']
+    );
+    assert.ok(
+        !plan.lane.reasons.some((r) => r.startsWith('revenue-automation'))
+    );
+});

@@ -49,17 +49,17 @@
     ];
     const RULES = [
         [
-            /\/(objects|labels|customMetadata|globalValueSets|standardValueSets|customPermissions)\//,
+            /\/default\/(objects|labels|customMetadata|globalValueSets|standardValueSets|customPermissions)\//,
             'schema'
         ],
-        [/\/(classes|triggers)\//, 'code'],
+        [/\/default\/(classes|triggers)\//, 'code'],
         [
-            /\/(lwc|aura|flexipages|staticresources|tabs|applications|layouts)\//,
+            /\/default\/(lwc|aura|flexipages|staticresources|tabs|applications|layouts)\//,
             'ui'
         ],
-        [/\/(flows|workflows|flowDefinitions)\//, 'automation'],
+        [/\/default\/(flows|workflows|flowDefinitions)\//, 'automation'],
         [
-            /\/(permissionsets|profiles|sharingRules|permissionsetgroups)\//,
+            /\/default\/(permissionsets|profiles|sharingRules|permissionsetgroups)\//,
             'access'
         ]
     ];

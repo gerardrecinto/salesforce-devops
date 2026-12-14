@@ -1,10 +1,13 @@
 {
   "version": 1,
   "lanes": ["agentic", "ai-assisted", "human-in-the-loop"],
-  "thresholds": { "agentic": 2, "ai-assisted": 6 },
+  "thresholds": {
+    "agentic": 2,
+    "ai-assisted": 6
+  },
   "defaultRisk": 3,
   "largeChangeLines": 400,
-  "codePaths": ["**/classes/**", "**/triggers/**"],
+  "codePaths": ["**/default/classes/**", "**/default/triggers/**"],
   "testPaths": ["**/*Test.cls", "**/__tests__/**"],
   "approvers": {
     "code": ["code-owner-a", "code-owner-b"],
@@ -25,10 +28,10 @@
     {
       "id": "access-model",
       "paths": [
-        "**/permissionsets/**",
-        "**/profiles/**",
-        "**/sharingRules/**",
-        "**/permissionsetgroups/**"
+        "**/default/permissionsets/**",
+        "**/default/profiles/**",
+        "**/default/sharingRules/**",
+        "**/default/permissionsetgroups/**"
       ],
       "risk": 6,
       "floor": "human-in-the-loop",
@@ -37,7 +40,11 @@
     },
     {
       "id": "revenue-automation",
-      "paths": ["**/flows/**", "**/triggers/**", "**/workflows/**"],
+      "paths": [
+        "**/default/flows/**",
+        "**/default/triggers/**",
+        "**/default/workflows/**"
+      ],
       "risk": 5,
       "floor": "ai-assisted",
       "signoff": true,
@@ -45,20 +52,20 @@
     },
     {
       "id": "schema-change",
-      "paths": ["**/objects/**", "**/customMetadata/**"],
+      "paths": ["**/default/objects/**", "**/default/customMetadata/**"],
       "risk": 5,
       "floor": "ai-assisted",
       "why": "hard to reverse once data exists"
     },
     {
       "id": "apex-code",
-      "paths": ["**/classes/**"],
+      "paths": ["**/default/classes/**"],
       "risk": 3,
       "why": "business logic, covered by tests"
     },
     {
       "id": "ui-and-copy",
-      "paths": ["**/lwc/**", "**/labels/**", "**/*.md"],
+      "paths": ["**/default/lwc/**", "**/default/labels/**", "**/*.md"],
       "risk": 1,
       "why": "no data path"
     }
