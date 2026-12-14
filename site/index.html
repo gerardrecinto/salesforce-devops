@@ -122,7 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 .pw{color:var(--mute);font-size:14px;margin:0 0 14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.flow{width:100%;max-width:960px;height:auto;margin:34px auto 0;display:block}@media(prefers-color-scheme:dark){.flow .fnode circle{fill:#0d1526}.flow .fnode text{fill:#e8eefc}}#lane-root{margin-top:8px}
+.flow .fnode{transform-box:fill-box;transform-origin:center}.flow{width:100%;max-width:960px;height:auto;margin:34px auto 0;display:block}@media(prefers-color-scheme:dark){.flow .fnode rect{fill:#0d1526}.flow .fnode text{fill:#e8eefc}}#lane-root{margin-top:8px}
 </style>
 <link rel="stylesheet" href="lane-ui.css">
 <style id="polish">/* polish:start */
@@ -175,14 +175,14 @@ html.pl header,html.pl nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:bl
   </div>
   <svg id="flow" class="flow" viewBox="0 0 960 150" role="img" aria-label="A git diff becomes a delta, then a validate against a sandbox org, then a quick deploy, with deletes sent after the deploy">
     <path id="fp" d="M70 75 C 190 75, 190 40, 300 40 L 430 40 C 520 40, 520 75, 600 75 L 700 75 C 760 75, 780 75, 890 75" fill="none" stroke="#0369a1" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-    <path id="fp2" d="M300 40 C 400 40, 420 115, 520 115 L 600 115 C 660 115, 700 100, 750 80" fill="none" stroke="#b45309" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+    <path id="fp2" d="M300 40 C 400 40, 420 115, 520 115 L 600 115 C 720 115, 790 105, 862 82" fill="none" stroke="#b45309" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
     <g id="fpk"></g>
     <g id="fn" font-size="12" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">
-      <g class="fnode"><circle cx="70" cy="75" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="70" y="79" fill="#0c4a6e">diff</text></g>
-      <g class="fnode"><circle cx="300" cy="40" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="300" y="44" fill="#0c4a6e">delta</text></g>
-      <g class="fnode"><circle cx="600" cy="75" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="600" y="79" fill="#0c4a6e">validate</text></g>
-      <g class="fnode"><circle cx="890" cy="75" r="22" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="890" y="79" fill="#14532d">quick</text></g>
-      <g class="fnode"><circle cx="520" cy="115" r="17" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="520" y="119" fill="#78350f">rm</text></g>
+      <g class="fnode"><rect x="40" y="58" width="60" height="34" rx="17" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="70" y="79" fill="#0c4a6e">diff</text></g>
+      <g class="fnode"><rect x="266" y="23" width="68" height="34" rx="17" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="300" y="44" fill="#0c4a6e">delta</text></g>
+      <g class="fnode"><rect x="554" y="58" width="92" height="34" rx="17" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="600" y="79" fill="#0c4a6e">validate</text></g>
+      <g class="fnode"><rect x="856" y="58" width="68" height="34" rx="17" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="890" y="79" fill="#14532d">quick</text></g>
+      <g class="fnode"><rect x="496" y="98" width="48" height="34" rx="17" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="520" y="119" fill="#78350f">rm</text></g>
     </g>
   </svg>
 </div></header>
