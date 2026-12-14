@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "lanes": ["agentic", "ai-assisted", "human-in-the-loop"],
+  "thresholds": { "agentic": 2, "ai-assisted": 6 },
+  "defaultRisk": 3,
+  "largeChangeLines": 400,
+  "codePaths": ["**/classes/**", "**/triggers/**"],
+  "testPaths": ["**/*Test.cls", "**/__tests__/**"],
+  "approvers": {
+    "code": ["code-owner-a", "code-owner-b"],
+    "business": ["revenue-ops-lead", "finance-systems-lead"]
+  },
+  "rules": [
+    {
+      "id": "pipeline-self-change",
+      "paths": [
+        ".github/workflows/**",
+        "config/lane-policy.json",
+        "config/environments.json"
+      ],
+      "risk": 6,
+      "floor": "human-in-the-loop",
+      "why": "changes to the pipeline or its rules need a human"
+    },
+    {
+      "id": "access-model",
+      "paths": [
+        "**/permissionsets/**",
+        "**/profiles/**",
+        "**/sharingRules/**",
+        "**/permissionsetgroups/**"
+      ],
+      "risk": 6,
+      "floor": "human-in-the-loop",
+      "signoff": true,
+      "why": "who can see and edit revenue data"
+    },
+    {
+      "id": "revenue-automation",
+      "paths": ["**/flows/**", "**/triggers/**", "**/workflows/**"],
+      "risk": 5,
+      "floor": "ai-assisted",
+      "signoff": true,
+      "why": "runs on quotes, contracts and opportunities"
+    },
+    {
+      "id": "schema-change",
+      "paths": ["**/objects/**", "**/customMetadata/**"],
+      "risk": 5,
+      "floor": "ai-assisted",
+      "why": "hard to reverse once data exists"
+    },
+    {
+      "id": "apex-code",
+      "paths": ["**/classes/**"],
+      "risk": 3,
+      "why": "business logic, covered by tests"
+    },
+    {
+      "id": "ui-and-copy",
+      "paths": ["**/lwc/**", "**/labels/**", "**/*.md"],
+      "risk": 1,
+      "why": "no data path"
+    }
+  ]
+}

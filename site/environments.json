@@ -1,0 +1,53 @@
+{
+  "path": [
+    {
+      "id": "scratch",
+      "label": "Scratch org",
+      "kind": "scratch",
+      "who": "author or agent",
+      "gates": ["offline checks"],
+      "tests": "RunLocalTests on changed classes",
+      "note": "created per branch, thrown away"
+    },
+    {
+      "id": "dev",
+      "label": "Dev sandbox",
+      "kind": "sandbox",
+      "who": "agent or author",
+      "gates": ["delta validate"],
+      "tests": "RunRelevantTests or named tests",
+      "note": "agents may validate here, never deploy past it unreviewed"
+    },
+    {
+      "id": "sit",
+      "label": "Integration",
+      "kind": "sandbox",
+      "who": "pipeline",
+      "gates": ["PR review", "all waves validated"],
+      "tests": "RunLocalTests",
+      "note": "full copy of the wave plan, in order"
+    },
+    {
+      "id": "uat",
+      "label": "UAT",
+      "kind": "sandbox",
+      "who": "business owner",
+      "gates": ["business sign-off"],
+      "tests": "RunLocalTests",
+      "note": "sign-off sees a plain-language summary of what changes"
+    },
+    {
+      "id": "prod",
+      "label": "Production",
+      "kind": "production",
+      "who": "pipeline only",
+      "gates": [
+        "quick deploy of the validated job",
+        "freeze check",
+        "evidence written"
+      ],
+      "tests": "none re-run, quick deploy",
+      "note": "one path, with a kill switch and a rollback package"
+    }
+  ]
+}

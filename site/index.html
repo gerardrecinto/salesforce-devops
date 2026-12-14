@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>salesforce-devops: validate only what changed, route every change by risk</title>
-<meta name="description" content="A Salesforce DX reference project: Apex with SOQL, a Lightning Web Component, two unlocked packages, delta validation and CI. Try the delta planner and an Apex check in your browser.">
+<title>salesforce-devops: govern every change to a production Salesforce org</title>
+<meta name="description" content="Delta validation, dependency-ordered deploy waves that hold up at 10,000 files, review lanes for humans and agents, and a tamper-evident audit trail. Planner and demos run in your browser.">
 <meta name="theme-color" content="#0369a1">
 <link rel="canonical" href="https://gerardrecinto.github.io/salesforce-devops/">
-<meta property="og:title" content="salesforce-devops: validate only what changed, route every change by risk">
-<meta property="og:description" content="Apex, SOQL, LWC, unlocked packages, delta validation and CI in one small Salesforce DX project. Try it in the browser.">
+<meta property="og:title" content="salesforce-devops: govern every change to a production Salesforce org">
+<meta property="og:description" content="Govern every change to a production Salesforce org: delta validation, deploy waves at scale, review lanes and an audit trail.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gerardrecinto.github.io/salesforce-devops/">
 <meta property="og:image" content="https://gerardrecinto.github.io/salesforce-devops/og.png">
@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A git diff of two changed files goes in and a sf project deploy validate command comes out">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="salesforce-devops: validate only what changed, route every change by risk">
-<meta name="twitter:description" content="Apex, SOQL, LWC, unlocked packages, delta validation and CI in one small Salesforce DX project.">
+<meta name="twitter:title" content="salesforce-devops: govern every change to a production Salesforce org">
+<meta name="twitter:description" content="Govern every change to a production Salesforce org: delta validation, deploy waves at scale, review lanes and an audit trail.">
 <meta name="twitter:image" content="https://gerardrecinto.github.io/salesforce-devops/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230369a1'/%3E%3Cpath d='M8 20l5-8 4 5 3-4 4 7z' fill='%23e0f2fe'/%3E%3C/svg%3E">
 <style>
@@ -125,6 +125,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .flow .fnode{transform-box:fill-box;transform-origin:center}.flow{width:100%;max-width:960px;height:auto;margin:34px auto 0;display:block}@media(prefers-color-scheme:dark){.flow .fnode rect{fill:#0d1526}.flow .fnode text{fill:#e8eefc}}#lane-root{margin-top:8px}
 html.pl h1 .w{background:inherit;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}</style>
 <link rel="stylesheet" href="lane-ui.css">
+<link rel="stylesheet" href="ui.css">
 <style id="polish">/* polish:start */
 .pl-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .pl-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;will-change:transform}
@@ -156,6 +157,8 @@ html.pl h1 .w{background:inherit;-webkit-background-clip:text;background-clip:te
 <nav><div class="wrap">
   <a class="logo" href="#top"><i><svg viewBox="0 0 24 24" fill="#e0f2fe"><path d="M3 18l6-10 5 6 3-4 4 8z"/></svg></i>salesforce-devops</a>
   <div class="links">
+    <a href="#platform" class="hide-s">Platform</a>
+    <a href="#scale" class="hide-s">Scale</a>
     <a href="#try" class="hide-s">Try it</a>
     <a href="#pipeline" class="hide-s">Pipeline</a>
     <a href="#strategies" class="hide-s">Strategies</a>
@@ -166,26 +169,35 @@ html.pl h1 .w{background:inherit;-webkit-background-clip:text;background-clip:te
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <h1 id="h1">Validate only what <em>changed</em> before it reaches the org.</h1>
-  <p class="lede">A small Salesforce DX project that shows the release path end to end: Apex with SOQL, a Lightning Web Component, two unlocked packages, a delta validation script and CI. Paste a git diff below and see the exact command it would run.</p>
+  <span class="ui-eyebrow"><i></i>Salesforce release engineering</span>
+  <h1 id="h1">Govern every change to a <em>production Salesforce org</em>.</h1>
+  <p class="lede">Validate only what changed. Deploy in dependency-ordered waves that hold up at 10,000 files. Route each change to the right amount of review, for humans and for agents. Keep an audit trail an auditor can verify.</p>
   <div class="cta">
-    <a class="btn primary" href="#try">Try the delta planner</a>
-    <a class="btn" href="#install">Run it locally</a>
-    <a class="btn" href="#lanes">Route by risk: lane-gate</a>
+    <a class="btn primary" href="#scale">Plan a release at scale</a>
+    <a class="btn" href="#try">Try the delta planner</a>
+    <a class="btn" href="#lanes">Route by risk</a>
   </div>
-  <svg id="flow" class="flow" viewBox="0 0 960 150" role="img" aria-label="A git diff becomes a delta, then a validate against a sandbox org, then a quick deploy, with deletes sent after the deploy">
-    <path id="fp" d="M70 75 C 190 75, 190 40, 300 40 L 430 40 C 520 40, 520 75, 600 75 L 700 75 C 760 75, 780 75, 890 75" fill="none" stroke="#0369a1" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
-    <path id="fp2" d="M300 40 C 400 40, 420 115, 520 115 L 600 115 C 720 115, 790 105, 862 82" fill="none" stroke="#b45309" stroke-opacity=".45" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
-    <g id="fpk"></g>
-    <g id="fn" font-size="12" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">
-      <g class="fnode"><rect x="40" y="58" width="60" height="34" rx="17" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="70" y="79" fill="#0c4a6e">diff</text></g>
-      <g class="fnode"><rect x="266" y="23" width="68" height="34" rx="17" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="300" y="44" fill="#0c4a6e">delta</text></g>
-      <g class="fnode"><rect x="554" y="58" width="92" height="34" rx="17" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><text x="600" y="79" fill="#0c4a6e">validate</text></g>
-      <g class="fnode"><rect x="856" y="58" width="68" height="34" rx="17" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="890" y="79" fill="#14532d">quick</text></g>
-      <g class="fnode"><rect x="496" y="98" width="48" height="34" rx="17" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="520" y="119" fill="#78350f">rm</text></g>
-    </g>
-  </svg>
+  <div id="beams"></div>
+  <div class="ui-ticks" id="ticks"></div>
 </div></header>
+
+<section id="platform"><div class="wrap">
+  <h2>What the platform does</h2>
+  <p class="sub">One governed path from pull request to production. Each piece below is code in this repo with tests, and you can run it from this page.</p>
+  <div class="ui-bento" id="bento"></div>
+</div></section>
+
+<section id="scale"><div class="wrap">
+  <h2>Plan a release of any size</h2>
+  <p class="sub">Drag the slider from a hundred files to a hundred thousand. The planner orders the waves, keeps each one under the platform limit, shards the tests and picks the review lane. This runs the real planner, live.</p>
+  <div id="scale-root"></div>
+</div></section>
+
+<section id="path"><div class="wrap">
+  <h2>One path to production</h2>
+  <p class="sub">Click an environment. Production is reached only by the pipeline, with a freeze check, the exact job that was validated, and the evidence written.</p>
+  <div id="env-root"></div>
+</div></section>
 
 <section id="try"><div class="wrap">
   <h2>Try it in your browser</h2>
@@ -414,22 +426,18 @@ scripts/validate-delta.sh lab origin/main</code></pre></div>
 <script src="anime.umd.min.js"></script>
 <script src="lanegate.js"></script>
 <script src="lane-ui.js"></script>
+<script src="release.js"></script>
+<script src="ui.js"></script>
 <script id="wow">
 (function(){
   LaneUI.mount(document.getElementById('lane-root'),{base:''});
+  UI.init('');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var a=anime,animate=a.animate,stagger=a.stagger,svg=a.svg;
-  var sp=a.splitText('#h1',{words:true});
-  animate(sp.words,{opacity:[0,1],translateY:[34,0],filter:['blur(8px)','blur(0px)'],duration:1000,delay:stagger(90),ease:'outExpo'});
-  animate('.lede',{opacity:[0,1],translateY:[14,0],duration:900,delay:600,ease:'outExpo'});
-  var paths=[].slice.call(document.querySelectorAll('#flow path'));
-  animate(svg.createDrawable(paths),{draw:['0 0','0 1'],duration:1500,delay:stagger(250,{start:500}),ease:'outExpo'});
-  animate('#flow .fnode',{scale:[0,1],opacity:[0,1],duration:700,delay:stagger(200,{start:700}),ease:'outBack'});
-  var ns='http://www.w3.org/2000/svg',g=document.getElementById('fpk');
-  [['fp','#0369a1',0,4200],['fp','#0369a1',1400,4200],['fp','#0369a1',2800,4200],['fp2','#b45309',900,3600]].forEach(function(c){
-    var dot=document.createElementNS(ns,'circle');dot.setAttribute('r',5);dot.setAttribute('fill',c[1]);dot.setAttribute('cx',0);dot.setAttribute('cy',0);g.appendChild(dot);
-    animate(dot,Object.assign({},svg.createMotionPath(document.getElementById(c[0])),{duration:c[3],delay:2000+c[2],ease:'inOutSine',loop:true,loopDelay:600}));
-  });
+  animate('#h1',{opacity:[0,1],translateY:[30,0],filter:['blur(10px)','blur(0px)'],duration:1100,ease:'outExpo'});
+  animate('.ui-eyebrow',{opacity:[0,1],translateY:[-10,0],duration:700,ease:'outExpo'});
+  animate('.lede',{opacity:[0,1],translateY:[14,0],duration:900,delay:500,ease:'outExpo'});
+  animate('.hero .cta .btn',{opacity:[0,1],translateY:[14,0],duration:700,delay:stagger(90,{start:700}),ease:'outExpo'});
   var steps=document.querySelectorAll('.step .n');
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);animate(e.target,{scale:[0.4,1.15,1],rotate:[-20,0],duration:800,ease:'outElastic(1,.7)'})}})},{threshold:.6});steps.forEach(function(n){io.observe(n)})}
 })();
