@@ -4,11 +4,28 @@
 
 **Site with a browser demo: https://gerardrecinto.github.io/salesforce-devops/**
 
-A small Salesforce DX project that shows the release path end to end: Apex with SOQL, a Lightning Web Component, two unlocked packages, a delta validation script and GitHub Actions.
+Govern every change to a production Salesforce org: validate only what changed, deploy in dependency-ordered waves that hold up at 10,000 files, route each change to the right amount of review for humans and agents, and keep an audit trail an auditor can verify. Planner, lane rules and demos run in your browser at the site above.
 
-Pairs with [lane-gate](https://gerardrecinto.github.io/lane-gate/), which decides how much review each change needs before it takes this path.
+| Piece | What it does | Where |
+|---|---|---|
+| Delta validation | Sends only changed files to the org, deletes and renames as a post-destructive change | `scripts/validate-delta.sh`, `site/lab.js` |
+| Release planner | Orders deploy waves under the Metadata API limits, shards tests, picks the review lane. Planned 100,000 files in under a second in Node (the test asserts under five) | `scripts/release-plan.js`, `site/release.js` |
+| Review lanes | agentic, ai-assisted or human-in-the-loop by what a change touches; PR review and business sign-off are separate gates | `config/lane-policy.json`, [lane-gate](https://github.com/gerardrecinto/lane-gate) |
+| Environment path | Scratch org, dev sandbox, integration, UAT, production, with the gate at each step | `config/environments.json` |
+| Governed PR check | Plans the release and the lane for every pull request, no org login | `.github/workflows/governed-release.yml` |
+| Unlocked packages | Two packages with a dependency, versioned and promoted by a manual workflow | `core/`, `ui/`, `scripts/release.sh` |
 
-The feature is a stale accounts list: accounts with no activity for N days, read with `WITH USER_MODE`, shown in an LWC.
+The sample feature is a stale accounts list: accounts with no activity for N days, read with `WITH USER_MODE`, shown in an LWC.
+
+## Plan a release
+
+```bash
+git diff --name-status origin/main...HEAD | node scripts/release-plan.js --name-status - --author-type agent
+```
+
+Prints the review lane with its reasons, the deploy waves in order, and the test shards. Exit code 2 means a wave would pass the platform file limit. Label a PR `agent-authored` and the `governed-release` workflow does this for you.
+
+Limits used: 10,000 files and 600 MB uncompressed per Metadata API deployment, from the [Salesforce docs](https://developer.salesforce.com/docs/platform/api-metadata/guide/file-based-zip-file.html), which can change them. The wave size target (default 2,500 files) is a design choice: smaller waves isolate a failure better and cost more deploys. Not run against a real org at this size: the planner is measured, the org-side deploy of a 10,000 file wave is not.
 
 ## Layout
 

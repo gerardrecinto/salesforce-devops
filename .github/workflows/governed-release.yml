@@ -1,0 +1,32 @@
+name: governed-release
+
+# Plans the release for a pull request with no Salesforce login: deploy waves, test shards and the review lane.
+# Label a PR "agent-authored" when an agent wrote it, so the lane rules see the right author type.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - name: Plan the release
+        env:
+          BASE: origin/${{ github.base_ref }}
+          AUTHOR: ${{ github.actor }}
+          AUTHOR_TYPE: ${{ contains(github.event.pull_request.labels.*.name, 'agent-authored') && 'agent' || 'human' }}
+        run: |
+          node scripts/release-plan.js --base "$BASE" --author "$AUTHOR" --author-type "$AUTHOR_TYPE"
+          node scripts/release-plan.js --base "$BASE" --author "$AUTHOR" --author-type "$AUTHOR_TYPE" --json > release-plan.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-plan
+          path: release-plan.json
