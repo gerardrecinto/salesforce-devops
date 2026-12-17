@@ -42,12 +42,13 @@ Limits used: 10,000 files and 600 MB uncompressed per Metadata API deployment, f
 ## Run it
 
 ```bash
-npm install --global @salesforce/cli@2.158.7   # Node 20+ and Java 17+ needed
+npm install --global @salesforce/cli@2.158.7   # Node 22+ and Java 17+ needed
 npm ci
 npm run format:check && npm run lint && npm run test:lwc && npm run scan && npm run lint:project && npm run convert && npm run test:site
 ```
 
-With a Dev Hub already authorized as `devhub`:
+With a Dev Hub already authorized as `devhub`, run the following commands.
+**Windows users:** Run `.sh` scripts from [Git Bash](https://git-scm.com/downloads) (included with Git for Windows), including `validate-delta.sh` below.
 
 ```bash
 scripts/scratch.sh devhub            # scratch org, deploy, permset, seed data

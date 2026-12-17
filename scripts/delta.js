@@ -83,5 +83,12 @@ for (const [rel, body] of Object.entries(plan.files)) {
 for (const n of plan.notes) console.log('note: ' + n);
 console.log(plan.command);
 if (flags.has('--dry-run')) process.exit(0);
-const r = spawnSync('sf', plan.args, { cwd: root, stdio: 'inherit' });
+const win = process.platform === 'win32';
+const quote = (a) =>
+    /[\s"&|<>^%]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a;
+const r = spawnSync('sf', win ? plan.args.map(quote) : plan.args, {
+    cwd: root,
+    stdio: 'inherit',
+    shell: win
+});
 process.exit(r.status === null ? 1 : r.status);

@@ -189,7 +189,9 @@ function fixtureRepo() {
     return { tmp, env };
 }
 
-test('scripts/delta.js plans and runs the same command the site shows, with real git renames and deletes', () => {
+test('scripts/delta.js plans and runs the same command the site shows, with real git renames and deletes', (t) => {
+    if (process.platform === 'win32')
+        return t.skip('needs a POSIX sh stub for sf; runs in CI on Linux');
     const { tmp, env } = fixtureRepo();
     const run = (...a) =>
         spawnSync('node', ['scripts/delta.js', ...a], {
