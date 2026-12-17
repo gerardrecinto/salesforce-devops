@@ -86,9 +86,11 @@ if (flags.has('--dry-run')) process.exit(0);
 const win = process.platform === 'win32';
 const quote = (a) =>
     /[\s"&|<>^%]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a;
-const r = spawnSync('sf', win ? plan.args.map(quote) : plan.args, {
-    cwd: root,
-    stdio: 'inherit',
-    shell: win
-});
+const r = win
+    ? spawnSync(['sf', ...plan.args.map(quote)].join(' '), {
+          cwd: root,
+          stdio: 'inherit',
+          shell: true
+      })
+    : spawnSync('sf', plan.args, { cwd: root, stdio: 'inherit' });
 process.exit(r.status === null ? 1 : r.status);
