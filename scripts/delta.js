@@ -85,7 +85,9 @@ console.log(plan.command);
 if (flags.has('--dry-run')) process.exit(0);
 const win = process.platform === 'win32';
 const quote = (a) =>
-    /[\s"&|<>^%]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a;
+    /[\s"&|<>^%]/.test(a)
+        ? `"${a.replace(/(\\*)"/g, '$1$1\\"').replace(/(\\+)$/, '$1$1')}"`
+        : a;
 const r = win
     ? spawnSync(['sf', ...plan.args.map(quote)].join(' '), {
           cwd: root,
