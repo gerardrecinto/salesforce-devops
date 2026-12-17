@@ -41,6 +41,17 @@ Limits used: 10,000 files and 600 MB uncompressed per Metadata API deployment, f
 
 ## Run it
 
+Prerequisites: Node 22+ and Java 17+ (`sf` needs Java to run Apex tests). Check Java before the org commands below with `java -version`; if it is missing or older than 17, install a JDK 17+ and make sure `java` is on your `PATH`.
+
+You also need a Salesforce Dev Hub authorized with the alias `devhub`. On a clean machine, enable Dev Hub in your org (Setup → Dev Hub → Enable), then authorize it once:
+
+```bash
+sf org login web --set-default-dev-hub --alias devhub
+sf org display --target-org devhub # sanity check: shows your Dev Hub org
+```
+
+Then install the CLI and dependencies:
+
 ```bash
 npm install --global @salesforce/cli@2.158.7   # Node 22+ and Java 17+ needed
 npm ci
