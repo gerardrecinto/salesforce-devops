@@ -10,7 +10,7 @@ for pkg in account-health-core account-health-ui; do
     --code-coverage --wait 30 --target-dev-hub "$HUB"
 done
 
-# sf commands rewrite the sfdx-project.json without a new line, run prettier to fix
+# sf rewrites sfdx-project.json without a trailing newline, so run prettier
 npx prettier --write sfdx-project.json
 
 if [ "$PROMOTE" = "--promote" ]; then
